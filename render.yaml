@@ -1,0 +1,19 @@
+# Render Blueprint for this repo.
+#
+# In Render: New > Blueprint, point it at this repo. There is no rootDir,
+# because this repo contains exactly one service.
+#
+# After it deploys, register the URL on platform.armoriq.ai as an MCP named
+# "ops-mcp", remembering to add /mcp on the end:
+#
+#   https://ops-mcp.onrender.com/mcp
+
+services:
+  - name: ops-mcp
+    type: web
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
