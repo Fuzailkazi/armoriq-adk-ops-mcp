@@ -9,8 +9,8 @@ This is one half of a pair:
 | Repo | |
 |---|---|
 | **this one** | the tools |
-| [`armoriq-adk-ops-agent`](https://github.com/armoriq/armoriq-adk-ops-agent) | a Google ADK agent that uses them, governed by ArmorIQ |
-| [`armoriq-adk-guide`](https://github.com/armoriq/armoriq-adk-guide) | how to build your own |
+| [`armoriq-adk-ops-agent`](https://github.com/Fuzailkazi/armoriq-adk-ops-agent) | a Google ADK agent that uses them, governed by ArmorIQ |
+| [`armoriq-adk-guide`](https://github.com/Fuzailkazi/armoriq-adk-guide) | how to build your own |
 
 Deploy this, register its URL on [platform.armoriq.ai](https://platform.armoriq.ai)
 as an MCP named `ops-mcp`, and point the agent at it.
