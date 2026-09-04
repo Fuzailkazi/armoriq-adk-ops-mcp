@@ -67,6 +67,25 @@ app.post('/reset', (_req, res) => {
   res.json({ status: 'reset' });
 });
 
+/**
+ * Render's free plan spins a service down after 15 minutes with no inbound
+ * traffic. The next request then hits a cold boot (10-25s), and Render's edge
+ * proxy can return its own 502 page if a client's request lands before the
+ * container finishes starting — which is what shows up as "Failed to create
+ * MCP session" on the agent side. Self-pinging on an interval shorter than
+ * the idle timeout keeps this service from ever going to sleep.
+ *
+ * RENDER_EXTERNAL_URL is set automatically by Render on deployed services, so
+ * this is a no-op for local runs.
+ */
+const externalUrl = process.env.RENDER_EXTERNAL_URL;
+if (externalUrl) {
+  const PING_INTERVAL_MS = 10 * 60 * 1000;
+  setInterval(() => {
+    fetch(`${externalUrl}/health`).catch(() => {});
+  }, PING_INTERVAL_MS);
+}
+
 app.listen(PORT, () => {
   console.log(`ops-mcp listening on http://localhost:${PORT}/mcp`);
   console.log('16 tools in 4 risk tiers. No permission checks — that is the agent layer\'s job.');
