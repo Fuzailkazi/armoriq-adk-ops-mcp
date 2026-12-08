@@ -4,7 +4,7 @@
 # because this repo contains exactly one service.
 #
 # After it deploys, register the URL on platform.armoriq.ai as an MCP named
-# "ops-mcp", remembering to add /mcp on the end:
+# "ops-mcp" with bearer authentication (the MCP_AUTH_TOKEN value), remembering to add /mcp on the end:
 #
 #   https://ops-mcp.onrender.com/mcp
 
@@ -17,3 +17,8 @@ services:
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /health
+    envVars:
+      # Render generates a random secret. Copy it from the service's Environment tab and register it on
+      # platform.armoriq.ai as the MCP's bearer token.
+      - key: MCP_AUTH_TOKEN
+        generateValue: true

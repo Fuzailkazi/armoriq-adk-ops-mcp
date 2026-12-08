@@ -160,7 +160,8 @@ done. No root directory to set — this repo is one service.
 ### Cloud Run, Fly, or anything Docker
 
 ```bash
-gcloud run deploy ops-mcp --source . --region us-central1 --allow-unauthenticated
+gcloud run deploy ops-mcp --source . --region us-central1 \
+  --allow-unauthenticated --set-secrets MCP_AUTH_TOKEN=ops-mcp-token:latest
 ```
 
 The service reads `PORT` from the environment, which is what these platforms set.
@@ -181,12 +182,15 @@ be public HTTPS — the platform calls it directly, so `localhost` will not do.
 
 ## Notes
 
-**There is no authentication on this server.** Deployed with
-`--allow-unauthenticated`, anyone who finds the URL can call `delete_account`
-directly — bypassing ArmorIQ entirely, because enforcement is at the agent layer,
-not here. Acceptable for a local example; not acceptable in production. Add a
-bearer token and register it as the MCP's auth on the platform, which supports
-`bearer` and `api_key`.
+**The MCP endpoint needs a bearer token.** Set `MCP_AUTH_TOKEN` (generate one with
+`openssl rand -hex 32`) and every call to `/mcp` and `/reset` must send
+`Authorization: Bearer <token>`. Without it, anyone who finds the URL could call
+`delete_account` directly, bypassing ArmorIQ entirely, because enforcement is at
+the agent layer, not here. In production (`NODE_ENV=production`, which the Dockerfile
+sets) the server refuses to start without the variable. Locally, with no token set,
+it stays open so the example is easy to try. Register the same token on the platform
+as the MCP's bearer authentication (it supports `bearer` and `api_key`).
+`/health` stays open for health checks.
 
 **`tsx` is a runtime dependency, not a dev one.** This service runs TypeScript
 directly rather than compiling first — one less build step to get wrong. That
